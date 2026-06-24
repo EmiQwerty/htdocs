@@ -1,0 +1,45 @@
+RewriteEngine On
+
+# Impedisce l'accesso HTTP ai file di configurazione e alle credenziali.
+<FilesMatch "^(?:config\.php|\.env(?:\..*)?|composer\.(?:json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Blocca asset tecnici, cache, log e documenti interni dal web pubblico.
+RewriteRule ^(?:data|docs|\.git|\.agents|\.codex)(?:/|$) - [F,L]
+RewriteRule \.(?:sql|md|log|bak|backup|old|orig|swp|ini|json)$ - [F,L]
+
+# Il catalogo e la vendita sono gestiti dal provider esterno Fourthwall.
+RewriteRule ^catalogo(?:\.php)?/?$ https://6cento-team-shop.fourthwall.com/en-eur [R=302,L,NE]
+
+# Sitemap dinamica.
+RewriteRule ^sitemap\.xml$ index.php?seo_sitemap=1 [L,QSA]
+
+# Verifica pubblica dei voucher.
+RewriteRule ^voucher/verify/([A-Za-z0-9_-]{12,128})/?$ voucher-verify.php?voucher_id=$1 [L,QSA]
+
+# Area community.
+RewriteRule ^login/?$ auth.php?mode=login [L,QSA]
+RewriteRule ^registrati/?$ auth.php?mode=register [L,QSA]
+RewriteRule ^recupero-password/?$ auth.php?mode=recover [L,QSA]
+RewriteRule ^dashboard/?$ dashboard.php [L,QSA]
+RewriteRule ^profilo/?$ profile.php [L,QSA]
+RewriteRule ^eventi/candidatura/?$ event-application.php [L,QSA]
+
+# Cataloghi pubblici.
+RewriteRule ^uscite/?$ index.php?seo_type=uscite_index [L,QSA]
+RewriteRule ^eventi/?$ index.php?seo_type=eventi_index [L,QSA]
+RewriteRule ^(?:partner|sponsor)/?$ index.php?seo_type=sponsor_index [L,QSA]
+RewriteRule ^community/?$ index.php?seo_type=community_index [L,QSA]
+RewriteRule ^contatti/?$ index.php?seo_type=contatti_index [L,QSA]
+
+# Schede pubbliche.
+RewriteRule ^uscite/([a-z0-9-]+)/?$ index.php?seo_type=uscita&slug=$1 [L,QSA]
+RewriteRule ^eventi/([a-z0-9-]+)/?$ index.php?seo_type=evento&slug=$1 [L,QSA]
+RewriteRule ^(?:partner|sponsor)/([a-z0-9-]+)/?$ index.php?seo_type=sponsor&slug=$1 [L,QSA]
+RewriteRule ^report/([a-z0-9-]+)/?$ index.php?seo_type=report&slug=$1 [L,QSA]
+
+# Non riscrivere file e directory realmente esistenti.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
