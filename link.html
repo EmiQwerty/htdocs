@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/assets/logo.jpeg" type="image/jpeg" />
+  <link rel="stylesheet" href="/styles.css?v=<?= e_attr((string) filemtime(__DIR__ . '/styles.css')) ?>">
+ 
+  <title>6CENTO TEAM | Link</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #111 0%, #1b1b1b 60%, #000 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #e10600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 25px rgba(225, 6, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #ccc;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    .link {
+      display: block;
+      width: 100%;
+      padding: 17px 20px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: #fff;
+      color: #111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      transition: 0.2s ease;
+    }
+
+    .link:hover {
+      transform: scale(1.03);
+      background: #e10600;
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="brand" href="/" aria-label="6CENTO TEAM home">
+        <img class="brand-logo" src="/assets/logo.jpeg" alt="" width="46" height="46">
+        <span><strong>6 Cento Team</strong><small align="right">Roma Motor Community</small></span>
+    </a>
+
+    <br>
+    <p>Seguici, contattaci e resta aggiornato sui nostri eventi.</p>
+
+    <a class="link" href="mailto:6centoteam.info@gmail.com">
+      Email
+    </a>
+
+    <a class="link" href="https://www.6centoteam.it" target="_blank">
+      Sito Web
+    </a>
+
+    <a class="link" href="https://www.instagram.com/6cento_team" target="_blank">
+      Instagram
+    </a>
+
+    <a class="link" href="https://www.tiktok.com/@6cento_team" target="_blank">
+      TikTok
+    </a>
+
+    <div class="footer">
+      © 6CENTO TEAM
+    </div>
+
+  </main>
+</body>
+</html>
